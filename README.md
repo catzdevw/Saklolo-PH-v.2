@@ -658,3 +658,9 @@ SakloloPH/
   <b>Built with care for resilient Filipino communities 🇵🇭</b><br/>
   <sub>Developed for academic demonstration and disaster-relief innovation.</sub>
 </div>
+
+---
+
+## Deployment readiness (Sprint 3)
+
+Deployment preparation for **Vercel (React), Railway (Java 21 / Spring Boot), and Neon (PostgreSQL)** is documented in [DEPLOYMENT.md](DEPLOYMENT.md). The deployment-readiness branch adds environment-based configuration, a Java Dockerfile, and GitHub Actions checks. This remains an academic demonstration—not an emergency dispatch service.

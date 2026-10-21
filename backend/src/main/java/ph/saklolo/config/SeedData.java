@@ -14,14 +14,15 @@ import java.util.Locale;
     private static final Logger log=LoggerFactory.getLogger(SeedData.class);
     @Bean CommandLineRunner seed(EvacuationCenterRepository centers, ReliefItemRepository items,
         AppUserRepository users, PasswordEncoder passwords,
+        @Value("${saklolo.demo.seed:true}") boolean seedDemo,
         @Value("${saklolo.admin.email:admin@sakloloph.local}") String adminEmail,
         @Value("${saklolo.admin.password:}") String adminPassword) {
         return args -> {
-            if (centers.count()==0) {
+            if (seedDemo && centers.count()==0) {
                 var c=new EvacuationCenter();c.name="Barangay Hall Evacuation Center";c.barangay="Sample Barangay";
                 c.capacity=200;c.occupants=65;centers.save(c);
             }
-            if (items.count()==0) {
+            if (seedDemo && items.count()==0) {
                 var i=new ReliefItem();i.name="Food Packs";i.unit="packs";i.quantity=350;i.minimumStock=100;items.save(i);
                 var w=new ReliefItem();w.name="Drinking Water";w.unit="bottles";w.quantity=90;w.minimumStock=100;items.save(w);
             }
