@@ -27,10 +27,13 @@ import java.util.*;
 public class SecurityConfig {
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
     @Value("${saklolo.jwt.secret:}") private String configuredSecret;
+    @Value("${saklolo.security.require-configured-jwt-secret:false}") private boolean requireConfiguredJwtSecret;
+    @Value("${saklolo.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}") private String allowedOrigins;
 
     @Bean public SecretKey jwtKey() {
         byte[] secret;
         if (configuredSecret == null || configuredSecret.isBlank()) {
+            if (requireConfiguredJwtSecret) throw new IllegalStateException("JWT_SECRET must be configured for production");
             secret = new byte[32]; new SecureRandom().nextBytes(secret);
             log.warn("JWT_SECRET not provided. Generated a temporary signing key; sessions expire on backend restart. Set JWT_SECRET for stable local sessions.");
         } else {
@@ -64,7 +67,8 @@ public class SecurityConfig {
     }
     @Bean public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cors = new CorsConfiguration();
-        cors.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5173"));
+        cors.setAllowedOrigins(Arrays.stream(allowedOrigins.split(","))
+            .map(String::trim).filter(value -> !value.isBlank()).toList());
         cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         cors.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

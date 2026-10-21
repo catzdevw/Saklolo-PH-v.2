@@ -12,7 +12,8 @@ import './vendor/bootstrap.min.css';
 import './style.css';
 
 const TOKEN_KEY='sakloloph.token';
-const API='/api';
+// Set VITE_API_BASE_URL to the HTTPS Railway origin on Vercel; blank uses Vite's local /api proxy.
+const API=(import.meta.env.VITE_API_BASE_URL||'').trim().replace(/\/+$/,'')+'/api';
 const categories=['Food','Water','Medicine','Evacuation','Rescue support','Other'];
 const initialRequest={barangay:'',contactNumber:'',category:'Food',description:'',householdSize:1};
 const dateLabel=(date)=>date?new Date(date).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}):'—';
