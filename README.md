@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="logos/saklolo-lockup.svg" alt="SakloloPH Logo" width="380" onerror="this.src='logos/lockup.png'" />
+  <img src="docs/images/sakloloph-sign-in.webp" alt="SakloloPH sign-in screen with the resident account registration link and community response message" width="100%" />
 
   # SakloloPH v2.0
   ### 🇵🇭 Philippine Community Disaster-Relief & Evacuation Coordination System
